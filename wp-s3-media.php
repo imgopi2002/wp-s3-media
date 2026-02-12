@@ -21,6 +21,12 @@ if (!defined('ABSPATH')) exit;
 define('WP_S3_MEDIA_PATH', plugin_dir_path(__FILE__));
 define('WP_S3_MEDIA_URL', plugin_dir_url(__FILE__));
 
+if (file_exists(WP_S3_MEDIA_PATH . 'vendor/autoload.php')) {
+    include_once WP_S3_MEDIA_PATH . 'vendor/autoload.php';
+} else {
+    error_log('WP S3 Media: AWS SDK autoload not found.');
+}
+
 require_once WP_S3_MEDIA_PATH . 'includes/helpers.php';
 require_once WP_S3_MEDIA_PATH . 'includes/class-settings.php';
 require_once WP_S3_MEDIA_PATH . 'includes/class-s3-client.php';
