@@ -46,6 +46,7 @@ class WP_S3_Media_S3_Client
             || empty($opt['secret_key']) 
             || empty($opt['bucket'])
         ) {
+            error_log('WP S3 Media: Missing S3 credentials.');
             return null;
         }
 
